@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard TIC - SENA</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>SENA - TIC</h2>
+                <p id="nombreUsuario">Personal TIC</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="mostrarSeccion('inicio')">
+                    <span>📊</span> Inicio
+                </a>
+                <a href="#" class="nav-item" onclick="mostrarSeccion('solicitudes')">
+                    <span>📥</span> Solicitudes Pendientes
+                </a>
+                <a href="#" class="nav-item" onclick="mostrarSeccion('portatiles')">
+                    <span>💻</span> Gestión de Portátiles
+                </a>
+                <a href="#" class="nav-item" onclick="mostrarSeccion('inventario')">
+                    <span>📦</span> Inventario
+                </a>
+                <a href="#" class="nav-item logout" onclick="cerrarSesion()">
+                    <span>🚪</span> Cerrar Sesión
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Dashboard Personal TIC</h1>
+                <div class="user-info">
+                    <span id="emailUsuario"></span>
+                </div>
+            </header>
+
+            <!-- Sección: Inicio -->
+            <section id="seccion-inicio" class="content-section active">
+                <div class="cards-grid">
+                    <div class="card card-blue">
+                        <h3>Solicitudes Pendientes</h3>
+                        <p class="card-number" id="total-pendientes">0</p>
+                    </div>
+                    <div class="card card-green">
+                        <h3>Portátiles Disponibles</h3>
+                        <p class="card-number" id="total-disponibles">0</p>
+                    </div>
+                    <div class="card card-orange">
+                        <h3>Portátiles Prestados</h3>
+                        <p class="card-number" id="total-prestados">0</p>
+                    </div>
+                    <div class="card card-red">
+                        <h3>En Mantenimiento</h3>
+                        <p class="card-number" id="total-mantenimiento">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección: Solicitudes Pendientes -->
+            <section id="seccion-solicitudes" class="content-section">
+                <h2>Solicitudes Pendientes de Aprobación</h2>
+                
+                <div class="table-container">
+                    <table id="tablaSolicitudes">
+                        <thead>
+                            <tr>
+                                <th>Solicitante</th>
+                                <th>Portátil</th>
+                                <th>Fecha Inicio</th>
+                                <th>Fecha Fin</th>
+                                <th>Ambiente</th>
+                                <th>Motivo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaSolicitudes">
+                            <tr>
+                                <td colspan="7" class="text-center">Cargando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sección: Gestión de Portátiles -->
+            <section id="seccion-portatiles" class="content-section">
+                <h2>Registrar Nuevo Portátil</h2>
+                
+                <div class="form-container">
+                    <form id="formNuevoPortatil">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="codigo_inventario">Código de Inventario *</label>
+                                <input type="text" id="codigo_inventario" required 
+                                       placeholder="PORT-001">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="serial">Serial *</label>
+                                <input type="text" id="serial" required 
+                                       placeholder="SN123456789">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="marca">Marca *</label>
+                                <input type="text" id="marca" required 
+                                       placeholder="HP, Lenovo, Dell...">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="modelo">Modelo *</label>
+                                <input type="text" id="modelo" required 
+                                       placeholder="ProBook 450, ThinkPad...">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="especificaciones">Especificaciones *</label>
+                            <textarea id="especificaciones" required rows="3"
+                                      placeholder="8GB RAM, Intel i5, 256GB SSD..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ubicacion">Ubicación *</label>
+                            <input type="text" id="ubicacion" required 
+                                   placeholder="Sala 101, Laboratorio 2...">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Registrar Portátil</button>
+                    </form>
+
+                    <div id="mensajePortatil" class="mensaje"></div>
+                </div>
+            </section>
+
+            <!-- Sección: Inventario -->
+            <section id="seccion-inventario" class="content-section">
+                <h2>Inventario de Portátiles</h2>
+                
+                <div class="table-container">
+                    <table id="tablaInventario">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Serial</th>
+                                <th>Ubicación</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaInventario">
+                            <tr>
+                                <td colspan="7" class="text-center">Cargando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/dashboard-tic.js"></script>
+</body>
+</html>

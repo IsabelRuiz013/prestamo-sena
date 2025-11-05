@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - SENA</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="registro-box">
+            <div class="logo">
+                <h1>Registro de Aprendiz</h1>
+                <p>Completa tus datos para crear tu cuenta</p>
+            </div>
+
+            <form id="registroForm" class="registro-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tipo_documento">Tipo de Documento *</label>
+                        <select id="tipo_documento" name="tipo_documento" required>
+                            <option value="">Selecciona...</option>
+                            <option value="CC">Cédula de Ciudadanía</option>
+                            <option value="TI">Tarjeta de Identidad</option>
+                            <option value="CE">Cédula de Extranjería</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numero_documento">Número de Documento *</label>
+                        <input type="text" id="numero_documento" name="numero_documento" required 
+                               placeholder="1234567890">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre *</label>
+                        <input type="text" id="nombre" name="nombre" required 
+                               placeholder="Juan">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="apellido">Apellido *</label>
+                        <input type="text" id="apellido" name="apellido" required 
+                               placeholder="Pérez">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo Institucional *</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="juan.perez@sena.edu.co">
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" 
+                           placeholder="3001234567">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ficha">Número de Ficha *</label>
+                        <input type="text" id="ficha" name="ficha" required 
+                               placeholder="2758963">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="programa_formacion">Programa de Formación *</label>
+                        <select id="programa_formacion" name="programa_formacion" required>
+                            <option value="">Selecciona...</option>
+                            <option value="Análisis y Desarrollo de Software">Análisis y Desarrollo de Software</option>
+                            <option value="Diseño Gráfico">Diseño Gráfico</option>
+                            <option value="Sistemas">Sistemas</option>
+                            <option value="Contabilidad">Contabilidad</option>
+                            <option value="Administración">Administración</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña *</label>
+                    <input type="password" id="password" name="password" required 
+                           placeholder="Mínimo 6 caracteres" minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="password_confirm">Confirmar Contraseña *</label>
+                    <input type="password" id="password_confirm" name="password_confirm" required 
+                           placeholder="Repite tu contraseña">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Registrarse</button>
+
+                <div class="form-footer">
+                    <a href="index.html">¿Ya tienes cuenta? Inicia sesión</a>
+                </div>
+            </form>
+
+            <div id="mensaje" class="mensaje"></div>
+        </div>
+    </div>
+
+    <script src="js/registro.js"></script>
+</body>
+</html>

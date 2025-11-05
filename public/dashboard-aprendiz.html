@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Aprendiz - SENA</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>SENA</h2>
+                <p id="nombreUsuario">Aprendiz</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="mostrarSeccion('inicio')">
+                    <span>📊</span> Inicio
+                </a>
+                <a href="#" class="nav-item" onclick="mostrarSeccion('solicitar')">
+                    <span>💻</span> Solicitar Préstamo
+                </a>
+                <a href="#" class="nav-item" onclick="mostrarSeccion('mis-prestamos')">
+                    <span>📋</span> Mis Préstamos
+                </a>
+                <a href="#" class="nav-item" onclick="mostrarSeccion('carnet')">
+                    <span>🎫</span> Mi Carnet Digital
+                </a>
+                <a href="#" class="nav-item" onclick="mostrarSeccion('perfil')">
+                    <span>👤</span> Mi Perfil
+                </a>
+                <a href="#" class="nav-item logout" onclick="cerrarSesion()">
+                    <span>🚪</span> Cerrar Sesión
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Dashboard de Aprendiz</h1>
+                <div class="user-info">
+                    <span id="emailUsuario"></span>
+                </div>
+            </header>
+
+            <!-- Sección: Inicio -->
+            <section id="seccion-inicio" class="content-section active">
+                <div class="cards-grid">
+                    <div class="card card-blue">
+                        <h3>Préstamos Activos</h3>
+                        <p class="card-number" id="prestamos-activos">0</p>
+                    </div>
+                    <div class="card card-green">
+                        <h3>Préstamos Totales</h3>
+                        <p class="card-number" id="prestamos-totales">0</p>
+                    </div>
+                    <div class="card card-orange">
+                        <h3>Préstamos Pendientes</h3>
+                        <p class="card-number" id="prestamos-pendientes">0</p>
+                    </div>
+                </div>
+
+                <div class="welcome-section">
+                    <h2>¡Bienvenido al Sistema de Préstamo de Portátiles!</h2>
+                    <p>Aquí podrás solicitar equipos para tus clases con anticipación.</p>
+                </div>
+            </section>
+
+            <!-- Sección: Solicitar Préstamo -->
+            <section id="seccion-solicitar" class="content-section">
+                <h2>Solicitar Préstamo de Portátil</h2>
+                
+                <div class="form-container">
+                    <form id="formSolicitarPrestamo">
+                        <div class="form-group">
+                            <label for="id_portatil">Selecciona un Portátil *</label>
+                            <select id="id_portatil" name="id_portatil" required>
+                                <option value="">Cargando portátiles...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fecha_prestamo_inicio">Fecha y Hora de Inicio *</label>
+                                <input type="datetime-local" id="fecha_prestamo_inicio" 
+                                       name="fecha_prestamo_inicio" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fecha_prestamo_fin">Fecha y Hora de Fin *</label>
+                                <input type="datetime-local" id="fecha_prestamo_fin" 
+                                       name="fecha_prestamo_fin" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ambiente">Ambiente/Sala *</label>
+                            <input type="text" id="ambiente" name="ambiente" required 
+                                   placeholder="Ej: Sala 101, Laboratorio 2">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="motivo">Motivo del Préstamo *</label>
+                            <textarea id="motivo" name="motivo" required rows="4"
+                                      placeholder="Describe para qué necesitas el portátil..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
+                    </form>
+
+                    <div id="mensajeSolicitud" class="mensaje"></div>
+                </div>
+            </section>
+
+            <!-- Sección: Mis Préstamos -->
+            <section id="seccion-mis-prestamos" class="content-section">
+                <h2>Mis Préstamos</h2>
+                
+                <div class="table-container">
+                    <table id="tablaPrestamos">
+                        <thead>
+                            <tr>
+                                <th>Portátil</th>
+                                <th>Fecha Inicio</th>
+                                <th>Fecha Fin</th>
+                                <th>Ambiente</th>
+                                <th>Estado</th>
+                                <th>Motivo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaPrestamos">
+                            <tr>
+                                <td colspan="6" class="text-center">Cargando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sección: Carnet Digital -->
+            <section id="seccion-carnet" class="content-section">
+                <h2>Mi Carnet Digital</h2>
+                
+                <div class="carnet-container">
+                    <div class="carnet-digital">
+                        <div class="carnet-header">
+                            <h3>SENA</h3>
+                            <p>Centro de Formación</p>
+                        </div>
+                        <div class="carnet-body">
+                            <div class="carnet-foto">
+                                <div class="foto-placeholder">📷</div>
+                            </div>
+                            <div class="carnet-info">
+                                <p><strong>Nombre:</strong> <span id="carnet-nombre"></span></p>
+                                <p><strong>Documento:</strong> <span id="carnet-documento"></span></p>
+                                <p><strong>Ficha:</strong> <span id="carnet-ficha"></span></p>
+                                <p><strong>Programa:</strong> <span id="carnet-programa"></span></p>
+                            </div>
+                            <div class="carnet-qr">
+                                <canvas id="qrcode"></canvas>
+                                <p class="qr-text">Código QR</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="carnet-note">
+                        💡 Presenta este carnet digital para solicitar préstamos de equipos
+                    </p>
+                </div>
+            </section>
+
+            <!-- Sección: Perfil -->
+            <section id="seccion-perfil" class="content-section">
+                <h2>Mi Perfil</h2>
+                
+                <div class="perfil-container">
+                    <div class="perfil-info">
+                        <h3>Información Personal</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Nombre Completo:</label>
+                                <p id="perfil-nombre"></p>
+                            </div>
+                            <div class="info-item">
+                                <label>Documento:</label>
+                                <p id="perfil-documento"></p>
+                            </div>
+                            <div class="info-item">
+                                <label>Email:</label>
+                                <p id="perfil-email"></p>
+                            </div>
+                            <div class="info-item">
+                                <label>Teléfono:</label>
+                                <p id="perfil-telefono"></p>
+                            </div>
+                            <div class="info-item">
+                                <label>Ficha:</label>
+                                <p id="perfil-ficha"></p>
+                            </div>
+                            <div class="info-item">
+                                <label>Programa:</label>
+                                <p id="perfil-programa"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/dashboard-aprendiz.js"></script>
+</body>
+</html>
